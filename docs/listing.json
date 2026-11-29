@@ -1,6 +1,6 @@
 {
   "title": "Meio Errors",
-  "summary": "Catches every Lua error quietly, with stack and locals, in one window to copy from.",
+  "summary": "Logs every Lua error in one window: which addon, how often, the text to copy.",
   "cfCategory": "Development Tools",
   "cfExtra": [],
   "wagoCategories": ["Development Tools"],

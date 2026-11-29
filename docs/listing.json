@@ -1,0 +1,14 @@
+{
+  "title": "Meio Errors",
+  "summary": "Catches every Lua error quietly, with stack and locals, in one window to copy from.",
+  "cfCategory": "Development Tools",
+  "cfExtra": [],
+  "wagoCategories": ["Development Tools"],
+  "gallery": [
+    {
+      "file": "window.png",
+      "title": "Error window",
+      "description": "Errors this session by addon with their counts; the chosen one's message, stack and locals"
+    }
+  ]
+}

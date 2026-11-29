@@ -1,0 +1,14 @@
+package-as: MeioErrors
+
+move-folders:
+  MeioErrors/addons/!MeioErrors: !MeioErrors
+
+ignore:
+  - docs
+  - README.md
+  - LICENSE
+  - CHANGELOG.md
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

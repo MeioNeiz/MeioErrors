@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: MeioErrors
+## Notes: Catches every Lua error from the first addon loaded, with stack and locals, and shows them in one window. /meioerrors
+## Version: 1.0.0
+## Author: MeioNeiz
+## X-Website: https://github.com/MeioNeiz/MeioErrors
+## X-License: MIT
+## Category: Meio
+## IconTexture: Interface\Icons\INV_Misc_Bomb_04
+## AddonCompartmentFunc: MeioErrors_OnAddonCompartmentClick
+## LoadSavedVariablesFirst: 1
+## SavedVariables: MeioErrorsDB
+
+Core.lua
+Window.lua
+Settings.lua

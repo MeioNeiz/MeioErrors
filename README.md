@@ -1,0 +1,42 @@
+# Meio Errors
+
+Tired of Lua error popups? Every error goes quietly into one window, with what you need to report it.
+
+For WoW Forever.
+
+![The MeioErrors window: four errors this session listed by addon, newest first, with how often each happened; the chosen one shows its message, stack and locals](docs/window.png)
+
+## What it does
+
+Catches every Lua error from the first addon loaded, without Blizzard's popup. `/meioerrors` opens the list.
+
+- One entry per error, with how many times it happened this session and in all
+- The stack and locals, in a box you can select and copy into a bug report
+- This session or every kept session (the last 50), newest first
+- A chat line and a sound for each new error, both can be turned off
+- Works beside BugGrabber and BugSack: it then reads their errors and stays quiet
+
+Settings: Esc > Options > AddOns > MeioErrors, or `/meioerrors settings`.
+
+- `/meioerrors` - open or close the error window
+- `/meioerrors chat on|off` - a chat line for each new error
+- `/meioerrors sound on|off` - a sound for each new error
+- `/meioerrors clear` - empty the list (asks first)
+- `/meioerrors reset` - put the window back
+
+## Install
+
+Use your addon manager (CurseForge, Wago), or unzip a GitHub release into
+`World of Warcraft\_forever_\Interface\AddOns` and restart WoW fully.
+
+## Feedback
+
+Bugs, ideas or just a thumbs up: leave a comment on the CurseForge or Wago page you got it from. [GitHub issues](https://github.com/MeioNeiz/MeioErrors/issues) are welcome too.
+
+## More Meio addons
+
+[Meio Trainer Compare](https://www.curseforge.com/wow/addons/trainercompare) | [Meio Next Stop](https://www.curseforge.com/wow/addons/leavebutton) | [Meio Auto Rank](https://www.curseforge.com/wow/addons/meio-autorank) | [Meio Meter Hover](https://www.curseforge.com/wow/addons/meterhover) | [Meio Map](https://addons.wago.io/addons/meiomap) | [Meio Alts](https://addons.wago.io/addons/meioalts) | [Meio DPS](https://addons.wago.io/addons/meiodps) | [Meio Nameplates](https://addons.wago.io/addons/meioplates) | [Meio Hub](https://addons.wago.io/addons/meiohub) | [Meio Pets](https://addons.wago.io/addons/meiopets) | [Meio Stats](https://addons.wago.io/addons/meiostats) | [Meio Bags](https://addons.wago.io/addons/meiobags) | [Meio Fixes](https://addons.wago.io/addons/meiofixes) | [Meio Flight Times](https://addons.wago.io/addons/meioflighttimes) | [Meio Tooltips](https://addons.wago.io/addons/meiotooltipfold) | [Meio Autorun](https://addons.wago.io/addons/meioautorunturn) | [Meio Mail](https://addons.wago.io/addons/meiomail) | [Meio QoL](https://addons.wago.io/addons/meioqol) | [Meio TSM Browse](https://addons.wago.io/addons/tsmbrowse) | [Meionomics](https://www.curseforge.com/wow/addons/meionomics) | [Meio Spike Check](https://addons.wago.io/addons/meiospikecheck) | [Meio BiS Extras](https://addons.wago.io/addons/meiobisextras) | [Meio Buff Thanks](https://addons.wago.io/addons/meiobuffthanks) | [Meio Flare Fixes](https://addons.wago.io/addons/meioflarefixes) | [Meio Flare Questie](https://addons.wago.io/addons/meioflarequestie) | [Meio Shards](https://addons.wago.io/addons/meioshards)
+
+## Licence
+
+[MIT](LICENSE)

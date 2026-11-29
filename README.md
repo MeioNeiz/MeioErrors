@@ -2,7 +2,7 @@
 
 Something broke and you don't know which addon? Every Lua error goes into one window: which addon, how often, and the text for a bug report.
 
-For WoW Forever.
+For WoW Forever. Does one job: every Lua error in one window.
 
 ![The MeioErrors window: four errors this session listed by addon, newest first, with how often each happened; the chosen one shows its message, stack and locals](docs/window.png)
 
@@ -16,7 +16,7 @@ Catches Lua errors from almost the first addon loaded. `/meioerrors` opens the l
 - A chat line and a sound for each new error, both can be turned off
 - Replaces BugGrabber and BugSack in one addon: turn them off and it catches errors itself. Left on, it reads their errors and stays quiet
 
-Settings: Esc > Options > AddOns > MeioErrors, or `/meioerrors settings`.
+Settings: Esc > Options > AddOns > MeioErrors, or `/meioerrors settings`. New extras start off.
 
 - `/meioerrors` - open or close the error window
 - `/meioerrors chat on|off` - a chat line for each new error

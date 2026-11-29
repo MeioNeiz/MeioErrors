@@ -5,6 +5,8 @@
 ## Author: MeioNeiz
 ## X-Website: https://github.com/MeioNeiz/MeioErrors
 ## X-License: MIT
+## X-Curse-Project-ID: 1841184
+## X-Wago-ID: mKOawRNx
 ## Category: Meio
 ## IconTexture: Interface\Icons\INV_Misc_Bomb_04
 ## AddonCompartmentFunc: MeioErrors_OnAddonCompartmentClick

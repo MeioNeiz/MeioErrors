@@ -196,6 +196,20 @@ local function Install()
   seterrorhandler(Handler)
 end
 
+------------------------------------------------------------------------------ popup
+
+-- Blizzard's popup (only with Display Lua Errors on): hidden as it opens, so its handler
+-- still logs and our window has the error
+local hooked = false
+local function HookPopup()
+  local f = _G.ScriptErrorsFrame
+  if hooked or not (f and f.HookScript) then return end
+  hooked = true
+  f:HookScript("OnShow", function(self)
+    if not db.popup then self:Hide() end
+  end)
+end
+
 ------------------------------------------------------------------------------ BugGrabber
 
 -- error object -> its counter when last read (BugGrabber counts repeats on one object)
@@ -264,6 +278,7 @@ end
 
 Open(MeioErrorsDB or {})
 Install()
+HookPopup()
 if _G.BugGrabber and EventRegistry then
   EventRegistry:RegisterCallback("BugGrabber.BugGrabbed", FromBugGrabber, ns)
 end
@@ -283,8 +298,10 @@ events:SetScript("OnEvent", function(_, event, a, b)
       Open(MeioErrorsDB)
       for _, e in ipairs(early) do Add(e.message, e.stack, e.locals, e.sessionCounter) end
     end
+    HookPopup()
   elseif event == "PLAYER_LOGIN" then
     loggedIn = true
+    HookPopup()
     if pending > 0 and not announceQueued then
       announceQueued = true
       C_Timer.After(1, Announce)

@@ -21,6 +21,12 @@ function ns.RegisterSettings()
     .. "the first time this session, even with sound effects off. Quiet while BugSack is "
     .. "loaded: it alerts already.")
 
+  local popup = Settings.RegisterAddOnSetting(category, "MEIOERRORS_POPUP", "popup", db,
+    Settings.VarType.Boolean, "Blizzard's error popup", false)
+  Settings.CreateCheckbox(category, popup, "Off: Blizzard's Lua error popup stays shut "
+    .. "even with the game's Display Lua Errors option on; errors are in this addon's "
+    .. "window. On: the popup opens as well.")
+
   local layout = SettingsPanel and SettingsPanel.GetLayout and SettingsPanel:GetLayout(category)
   if layout and CreateSettingsButtonInitializer then
     layout:AddInitializer(CreateSettingsButtonInitializer("", "Open window", ns.Toggle,
@@ -52,6 +58,8 @@ local function Help()
   if ns.BugSackAlerts() then
     print("  |cff999999No chat line or sound while BugSack is loaded: it alerts already|r")
   end
+  print(("  |cffffd100/meioerrors popup on||off|r - Blizzard's error popup as well "
+    .. "(now %s)"):format(Now(db.popup)))
   print("  |cffffd100/meioerrors clear|r - empty MeioErrors' list (asks first; BugGrabber "
     .. "keeps its own)")
   print("  |cffffd100/meioerrors reset|r - put the window back")
@@ -69,6 +77,9 @@ SlashCmdList.MEIOERRORS = function(msg)
     db[what] = state == "on"
     ns.Print(("%s for each new error %s"):format(what == "chat" and "chat line" or "sound",
       OnOff(db[what])))
+  elseif what == "popup" and (state == "on" or state == "off") then
+    db.popup = state == "on"
+    ns.Print("Blizzard's error popup " .. OnOff(db.popup))
   elseif cmd == "clear" then
     ns.AskClear()
   elseif cmd == "reset" then

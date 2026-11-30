@@ -14,6 +14,7 @@ Catches Lua errors from almost the first addon loaded. `/meioerrors` opens the l
 - The stack and locals, in a box you can select and copy into a bug report
 - This session or every kept session (the last 50), newest first
 - A chat line and a sound for each new error, both can be turned off
+- No Blizzard error popup, even with the game's Display Lua Errors on: the error is in the window instead
 - Replaces BugGrabber and BugSack in one addon: turn them off and it catches errors itself. Left on, it reads their errors and stays quiet
 
 Settings: Esc > Options > AddOns > MeioErrors, or `/meioerrors settings`. New extras start off.
@@ -21,6 +22,7 @@ Settings: Esc > Options > AddOns > MeioErrors, or `/meioerrors settings`. New ex
 - `/meioerrors` - open or close the error window
 - `/meioerrors chat on|off` - a chat line for each new error
 - `/meioerrors sound on|off` - a sound for each new error
+- `/meioerrors popup on|off` - Blizzard's error popup as well (off by default)
 - `/meioerrors clear` - empty the list (asks first)
 - `/meioerrors reset` - put the window back
 

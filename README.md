@@ -1,14 +1,14 @@
 # Meio Errors
 
-Something broke and you don't know which addon? Every Lua error goes into one window: which addon, how often, and the text for a bug report.
+Tired of Lua error popups? Blizzard's stays shut, and every error goes into one window: which addon, how often, and the text for a bug report.
 
 For WoW Forever. Does one job: every Lua error in one window.
 
-![The MeioErrors window: four errors this session listed by addon, newest first, with how often each happened; the chosen one shows its message, stack and locals](docs/window.png)
+![Before: Blizzard's Lua Error popup, one error of 4 at a time with only a file path; with Meio Errors, the four listed by addon (BagSorter x4, QuestLines x3, RaidAlerts, ChatTweaks) and the chosen one's message, stack and locals](docs/before-after.png)
 
 ## What it does
 
-Catches Lua errors from almost the first addon loaded. `/meioerrors` opens the list.
+Catches Lua errors from almost the first addon loaded, without Blizzard's popup. `/meioerrors` opens the list.
 
 - One entry per error, with how many times it happened this session and in all
 - The stack and locals, in a box you can select and copy into a bug report

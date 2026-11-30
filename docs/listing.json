@@ -1,10 +1,17 @@
 {
   "title": "Meio Errors",
-  "summary": "Logs every Lua error in one window: which addon, how often, the text to copy.",
+  "summary": "Keeps Blizzard's Lua error popup shut and lists every error by addon, ready to copy.",
   "cfCategory": "Development Tools",
   "cfExtra": [],
-  "wagoCategories": ["Development Tools"],
+  "wagoCategories": [
+    "Development Tools"
+  ],
   "gallery": [
+    {
+      "file": "before-after.png",
+      "title": "Before and after",
+      "description": "Blizzard's popup shows one error at a time; Meio Errors lists them all by addon with counts"
+    },
     {
       "file": "window.png",
       "title": "Error window",

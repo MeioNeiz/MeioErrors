@@ -39,6 +39,9 @@ end
 
 local function DetailText(e)
   local parts = { e.message or "" }
+  local note = ns.BlameNote(e)
+  if note then table.insert(parts, 1, note .. "\n") end
+  if ns.IsBlocked(e) then table.insert(parts, 1, ns.NOT_A_BAN .. (note and "" or "\n")) end
   if e.stack and e.stack ~= "" then parts[#parts + 1] = "\nStack:\n" .. e.stack end
   if e.locals and e.locals ~= "" then parts[#parts + 1] = "\nLocals:\n" .. e.locals end
   return table.concat(parts, "\n")
@@ -50,7 +53,9 @@ local function SetRow(row, e)
   row.entry = e
   local now, all = Count(e)
   local n = showAll and all or now
-  row.source:SetText(ns.Source(e))
+  local who = ns.Who(e)
+  local blame = ns.Blame(e)
+  row.source:SetText((blame == "addon" or blame == "tainted") and who or (MUTED .. who .. "|r"))
   row.count:SetText(n > 1 and ("x" .. n) or "")
   row.msg:SetText(ns.Short(e.message, 80))
   row.sel:SetShown(e == selected)
@@ -105,7 +110,7 @@ local function ShowDetail(e)
     text = MUTED .. (showAll and "No errors kept." or "No errors this session.") .. "|r"
   else
     local now, all = Count(e)
-    d.title:SetText(ns.Source(e))
+    d.title:SetText(ns.Who(e))
     local seen = now > 0 and ("x%d this session"):format(now) or "not this session"
     d.sub:SetText(("%s%s - x%d in all - session %s - last %s|r"):format(WHITE, seen, all,
       tostring(e.session), When(e)))

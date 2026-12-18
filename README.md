@@ -15,6 +15,7 @@ Catches Lua errors from almost the first addon loaded, without Blizzard's popup.
 - This session or every kept session (the last 50), newest first
 - A chat line and a sound for each new error, both can be turned off
 - No Blizzard error popup, even with the game's Display Lua Errors on: the error is in the window instead
+- "Interface action failed because of an AddOn" is not a ban: blocked actions say so plainly, in chat and in the window
 - Replaces BugGrabber and BugSack in one addon: turn them off and it catches errors itself. Left on, it reads their errors and stays quiet
 
 Settings: Esc > Options > AddOns > MeioErrors, or `/meioerrors settings`. New extras start off.

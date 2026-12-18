@@ -77,16 +77,80 @@ local function FirstAddon(text)
   return nil, blizzard
 end
 
--- the addon behind an error: a path in the message, a blocked action's addon, then the stack
+-- Blizzard's code failing on a secret value an addon left behind says so in English
+-- ("while execution tainted by 'Name'")
+local function TaintedBy(msg)
+  local name = msg:match("tainted by '([^']+)'")
+  if name and not name:find("ForceTaint", 1, true) then return name end
+end
+
+-- the addon behind an error: a path in the message, the addon that tainted Blizzard's
+-- code, a blocked action's addon, then the stack
 function ns.Source(e)
   local msg = e.message or ""
   local found, b1 = FirstAddon(msg)
   if found then return found end
-  local named = msg:match("AddOn '([^']+)'")
+  local tainted = TaintedBy(msg)
+  if tainted then return tainted end
+  -- BugGrabber words this in the client's language; the event token stays English
+  local named = msg:match("^%[ADDON_ACTION_%u+%][^']*'([^']+)'") or msg:match("AddOn '([^']+)'")
   if named then return named end
   local inStack, b2 = FirstAddon(e.stack or "")
   return inStack or b1 or b2 or "?"
 end
+
+-- Who is to blame, for players asking "my addon or Blizzard's?":
+-- addon (its own file, or named), tainted (Blizzard's code after an addon touched it),
+-- forcetaint (Blizzard's taint test: shows with no addons at all), macro (a /run or macro
+-- line), blizzard (no addon in the message or stack)
+function ns.Blame(e)
+  local msg = e.message or ""
+  if msg:find("ForceTaint", 1, true) then return "forcetaint" end
+  if FirstAddon(msg) then return "addon" end
+  if TaintedBy(msg) then return "tainted" end
+  if msg:find("^%[ADDON_ACTION_%u+%]") or msg:find("AddOn '") then return "addon" end
+  if FirstAddon(e.stack or "") then return "addon" end
+  if msg:find('^%[string "') then return "macro" end
+  return "blizzard"
+end
+
+-- the name shown on rows and in chat
+function ns.Who(e)
+  local blame = ns.Blame(e)
+  if blame == "forcetaint" then return "Blizzard (taint test)" end
+  if blame == "macro" then return "Macro or /run" end
+  if blame == "blizzard" then
+    local name = ns.Source(e)
+    if name == "?" then return "Blizzard UI" end
+    return "Blizzard: " .. name:gsub("^Blizzard_", "")
+  end
+  return ns.Source(e)
+end
+
+-- one line above the detail, or nil when the addon in the error is the one to tell
+function ns.BlameNote(e)
+  local blame = ns.Blame(e)
+  if blame == "tainted" then
+    local name = ns.Source(e)
+    return ("Blizzard's code failed on something %s left behind (\"tainted by\"): report it "
+      .. "to %s's author, not Blizzard."):format(name, name)
+  elseif blame == "forcetaint" then
+    return "Blizzard's own code: its taint test (ForceTaint) shows this with no addons at "
+      .. "all. No addon to blame, nothing to fix on your side."
+  elseif blame == "macro" then
+    return "From a macro or a /run line, not an addon."
+  elseif blame == "blizzard" then
+    return "No addon in this error or its stack: most likely Blizzard's own bug, worth "
+      .. "reporting on Blizzard's WoW Forever bug forum."
+  end
+end
+
+-- players read Blizzard's "Interface action failed because of an AddOn" as a ban warning
+function ns.IsBlocked(e)
+  return (e.message or ""):find("^%[ADDON_ACTION_%u+%]") ~= nil
+end
+ns.NOT_A_BAN = "Not a ban: an addon tried something only Blizzard's own code may do. "
+  .. "Harmless."
 
 function ns.Short(message, n)
   n = n or 140
@@ -112,10 +176,11 @@ local function Announce()
   if db.chat then
     local hint = " |cff999999(|cffffd100/meioerrors|cff999999 to see it)|r"
     if n == 1 then
-      ns.Print(("new error from %s: %s%s"):format(ns.Source(e), ns.Short(e.message), hint))
+      ns.Print(("new error from %s: %s%s"):format(ns.Who(e), ns.Short(e.message), hint))
     else
-      ns.Print(("%d new errors, the last from %s%s"):format(n, ns.Source(e), hint))
+      ns.Print(("%d new errors, the last from %s%s"):format(n, ns.Who(e), hint))
     end
+    if ns.IsBlocked(e) then ns.Print(ns.NOT_A_BAN) end
   end
   if db.sound then PlaySound(SOUNDKIT and SOUNDKIT.ALARM_CLOCK_WARNING_2 or SOUND, "Master") end
 end
@@ -253,6 +318,8 @@ _G.MeioErrors = {
   -- fn(entry, times, isNew): isNew when the entry is new to this session
   Listen = function(fn) listeners[#listeners + 1] = fn end,
   Source = ns.Source,
+  -- "addon", "tainted", "forcetaint", "macro" or "blizzard"
+  Blame = ns.Blame,
   OwnHandler = OwnHandler,
   Dropped = function() return ns.dropped end,
 }

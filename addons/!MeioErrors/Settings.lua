@@ -22,7 +22,7 @@ function ns.RegisterSettings()
     .. "loaded: it alerts already.")
 
   local popup = Settings.RegisterAddOnSetting(category, "MEIOERRORS_POPUP", "popup", db,
-    Settings.VarType.Boolean, "Blizzard's error popup", false)
+    Settings.VarType.Boolean, "Error popup", false)
   Settings.CreateCheckbox(category, popup, "Off: Blizzard's Lua error popup stays shut "
     .. "even with the game's Display Lua Errors option on; errors are in this addon's "
     .. "window. On: the popup opens as well.")

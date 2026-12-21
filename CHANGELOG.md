@@ -1,5 +1,10 @@
 # MeioErrors
 
+## 1.2.1
+
+- Clearer line on blocked actions: it now says the game blocked the action, and that the
+  warning does not mean your account is banned. It no longer calls every one harmless
+
 ## 1.2.0
 
 - The error window distinguishes addon errors, macros and errors in the Blizzard UI.

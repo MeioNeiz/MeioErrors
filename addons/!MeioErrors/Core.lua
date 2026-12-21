@@ -149,8 +149,8 @@ end
 function ns.IsBlocked(e)
   return (e.message or ""):find("^%[ADDON_ACTION_%u+%]") ~= nil
 end
-ns.NOT_A_BAN = "Not a ban: an addon tried something only Blizzard's own code may do. "
-  .. "Harmless."
+ns.NOT_A_BAN = "The game blocked this action. "
+  .. "This warning does not mean your account is banned."
 
 function ns.Short(message, n)
   n = n or 140
